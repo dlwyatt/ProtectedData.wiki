@@ -16,7 +16,9 @@ Protect-Data -CertificateThumbprint '<Your Certificate Thumbprint>' |
 Export-Clixml .\SavedCredentials.xml
 
 # It is safe to send SavedCredentials.xml in the clear to its intended recipients.
-# Any user that has the same certificate installed, including its private key, can run this command to obtain the PSCredential object from the copy of SavedCredentials.xml
+# Any user that has the same certificate installed, including its private key, can
+# run this command to obtain the PSCredential object from the copy of
+# SavedCredentials.xml
 
 $credentials = Import-Clixml .\SavedCredentials.xml |
                Unprotect-Data -CertificateThumbprint '<Your Certificate Thumbprint>'
