@@ -12,7 +12,7 @@ The most basic scenario for using the ProtectedData module looks like this:
 $credentials = Get-Credential
 
 $credentials |
-Protect-Data -CertificateThumbprint '<Your Certificate Thumbprint>' |
+Protect-Data -Certificate '<Your Certificate Thumbprint>' |
 Export-Clixml .\SavedCredentials.xml
 
 # It is safe to send SavedCredentials.xml in the clear to its intended recipients.
@@ -21,7 +21,7 @@ Export-Clixml .\SavedCredentials.xml
 # SavedCredentials.xml
 
 $credentials = Import-Clixml .\SavedCredentials.xml |
-               Unprotect-Data -CertificateThumbprint '<Your Certificate Thumbprint>'
+               Unprotect-Data -Certificate '<Your Certificate Thumbprint>'
 ```
 
 There are several other parameters and commands in the module which build on this basic functionality, and I'll be adding more wiki pages documenting those functions as time allows.  You can also find quite a bit of information within the module itself, starting with `Get-Help about_ProtectedData`.  Each exported command from the module also includes comment-based help.
