@@ -15,6 +15,10 @@ Unprotect-Data -InputObject <Object> -CertificateThumbprint <string> [-SkipCerti
 Unprotect-Data -InputObject <Object> -Password <securestring> [-SkipCertificateVerification] [<CommonParameters>]
 ```
 
+The `-InputObject` parameter of the `Protect-Data` command is the piece of secret data that you want to encrypt.  This may only be one of the types specified by the `Get-ProtectedDataSupportedTypes` command; currently, these are String, SecureString, PSCredential, and Byte[] .  If you want to encrypt a type of data other than strings / secure strings / pscredentials, you will need to handle the serialization to and from a byte array yourself, and the ProtectedData module will take care of encrypting that byte array.  `Protect-Data` will output a custom object containing the encrypted payload, and enough other information to decrypt it when a user with a valid certificate or password requests to do so.
+
+The `-InputObject` parameter of `Unprotect-Data`, on the other hand, is the object that was produced by the `Protect-Data` command, and the output of `Unprotect-Data` will be whatever object was originally encrypted (string, SecureString, PSCredential, or byte array.)
+
 The Certificates referred to by either the -CertificateThumbprint or the -Certificate parameters can be either RSA certificates or ECDH (Elliptic Curve Diffie-Hellman) certificates.  They must have, at a minimum, the Key Encipherment usage extension (for RSA) or the Key Agreement usage extension (for ECDH).  You can encrypt the data using multiple certificates, if you like; any one of them can be used to decrypt the data later.
 
 As a backup mechanism, you may also pass in one or more SecureString objects to the Password parameter.  This allows you to decrypt the data later by specifying the same password(s).  While this does not help you to protect secret data without user interaction, it does give you a way to recover data later should you somehow lose the certificate or its private key.
