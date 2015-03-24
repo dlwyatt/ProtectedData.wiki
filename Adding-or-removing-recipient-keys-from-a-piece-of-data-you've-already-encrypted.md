@@ -7,10 +7,9 @@ You may wish to add new certificates or passwords to this encrypted data later, 
 
 ```
 Add-ProtectedDataCredential -InputObject <Object> -Certificate <X509Certificate2> [-UseLegacyPaddingForDecryption] [-NewCertificate <Object[]>] [-UseLegacyPadding] [-NewPassword <securestring[]>] 
-[-PasswordIterationCount <int>] [-SkipCertificateVerification] [-Passthru] [<CommonParameters>]
+[-PasswordIterationCount <int>] [-Passthru] [<CommonParameters>]
 
-Add-ProtectedDataCredential -InputObject <Object> -Password <securestring> [-NewCertificate <Object[]>] [-UseLegacyPadding] [-NewPassword <securestring[]>] [-PasswordIterationCount <int>] 
-[-SkipCertificateVerification] [-Passthru] [<CommonParameters>]
+Add-ProtectedDataCredential -InputObject <Object> -Password <securestring> [-NewCertificate <Object[]>] [-UseLegacyPadding] [-NewPassword <securestring[]>] [-PasswordIterationCount <int>] [-Passthru] [<CommonParameters>]
 
 
 Remove-ProtectedDataCredential [-InputObject] <Object> [[-Certificate] <Object[]>] [[-Password] <securestring[]>] [-Passthru] [<CommonParameters>]
