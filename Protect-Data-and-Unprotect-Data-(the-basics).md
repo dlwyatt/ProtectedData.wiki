@@ -5,14 +5,14 @@ The Protect-Data and Unprotect-Data commands are what you use to encrypt and dec
 
 ```
 Protect-Data [-InputObject] <Object> [[-Certificate] <Object[]>] 
-[[-Password] <securestring[]>] [[-PasswordIterationCount] <int>] [-UseLegacyPadding] [-SkipCertificateVerification] 
+[[-Password] <securestring[]>] [[-PasswordIterationCount] <int>] [-UseLegacyPadding] 
 [<CommonParameters>]
 
 
-Unprotect-Data -InputObject <Object> -Certificate <X509Certificate2> [-SkipCertificateVerification] 
+Unprotect-Data -InputObject <Object> -Certificate <X509Certificate2> 
 [<CommonParameters>]
 
-Unprotect-Data -InputObject <Object> -Password <securestring> [-SkipCertificateVerification] [<CommonParameters>]
+Unprotect-Data -InputObject <Object> -Password <securestring> [<CommonParameters>]
 ```
 
 The `-InputObject` parameter of the `Protect-Data` command is the piece of secret data that you want to encrypt.  This may only be one of the types specified by the `Get-ProtectedDataSupportedTypes` command; currently, these are String, SecureString, PSCredential, and Byte[] .  If you want to encrypt a type of data other than strings / secure strings / pscredentials, you will need to handle the serialization to and from a byte array yourself, and the ProtectedData module will take care of encrypting that byte array.  `Protect-Data` will output a custom object containing the encrypted payload, and enough other information to decrypt it when a user with a valid certificate or password requests to do so.
@@ -24,8 +24,6 @@ The Certificates referred to by the -Certificate parameter can be either RSA cer
 As a backup mechanism, you may also pass in one or more SecureString objects to the Password parameter.  This allows you to decrypt the data later by specifying the same password(s).  While this does not help you to protect secret data without user interaction, it does give you a way to recover data later should you somehow lose the certificate or its private key.
 
 The other optional parameters modify the behavior in the following ways:
-
-- -SkipCertificateVerification:  This switch causes the module to ignore the validity period of a certificate, and to not bother checking whether it was issued by a trusted publisher or has been revoked.  This is mainly useful if you want to leverage a self-signed certificate for the ProtectedData module.
 
 - -UseLegacyPadding:  When you encrypt data using an RSA certificate, by default, it uses the OAEP (Optional Asymmetric Encryption Padding) algorithm.  Some certificates will allow you to encrypt data successfully using this scheme, but for some reason, will not decrypt the data.  I don't yet know how to identify ahead of time whether this is going to be the case, but in those situations, you may use the -UseLegacyPadding switch to tell the module to use PKCS#1 v1.5 padding instead, which should work.
 
