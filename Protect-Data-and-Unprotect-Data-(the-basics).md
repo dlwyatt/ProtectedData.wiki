@@ -27,9 +27,7 @@ The other optional parameters modify the behavior in the following ways:
 
 - -UseLegacyPadding:  When you encrypt data using an RSA certificate, by default, it uses the OAEP (Optional Asymmetric Encryption Padding) algorithm.  Some certificates will allow you to encrypt data successfully using this scheme, but for some reason, will not decrypt the data.  I don't yet know how to identify ahead of time whether this is going to be the case, but in those situations, you may use the -UseLegacyPadding switch to tell the module to use PKCS#1 v1.5 padding instead, which should work.
 
-- -PasswordIterationCount:  When using the -Password parameter, an encryption key is derived from that password using the PBKDF2 algorithm.  You can tweak the iteration count of this algorithm, if desired; a higher iteration count makes the key derivation take longer, making it harder to crack by brute force.  The default number of iterations is 1000.
-
-_Note: These commands currently also have -CertificateThumbprint parameters, which are now deprecated and will be removed in a future release.  If you want to identify certificates by thumbprint alone, you can do so with the newer -Certificate parameter._
+- -PasswordIterationCount:  When using the -Password parameter, an encryption key is derived from that password using the PBKDF2 algorithm.  You can tweak the iteration count of this algorithm, if desired; a higher iteration count makes the key derivation take longer, making it harder to crack by brute force.  The default number of iterations is 50000.
 
 Examples
 _____
